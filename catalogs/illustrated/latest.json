@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "version": "2026-12-06.3",
-  "url": "https://raw.githubusercontent.com/HAND42/repere-maps/286653c64c5a810bb5f65044e5ea8872d535d0da/catalogs/illustrated/2026-12-06.3.json",
-  "sha256": "e216df109928e569683fa508d346bb4ad0c0055c3bd7f01513b44c6f7cdd10e6",
-  "bytes": 79433,
-  "publishedAt": "2026-12-06T13:33:29.965210+00:00"
+  "version": "2026-12-06.4",
+  "url": "https://raw.githubusercontent.com/HAND42/repere-maps/a43c4ab6ffca6132999187e0fff6404baa98f358/catalogs/illustrated/2026-12-06.4.json",
+  "sha256": "0a2dd8c0531d606f9d6222ae813ef497b26777becf95994004f01334fe35eae0",
+  "bytes": 120870,
+  "publishedAt": "2026-12-06T13:50:31.889707+00:00"
 }
