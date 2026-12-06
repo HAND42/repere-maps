@@ -3,10 +3,12 @@
 The national directory covers the 101 French departments (mainland and the five
 overseas departments), grouped into 18 regions, plus **four overseas territories**:
 French Polynesia (987), New Caledonia (988), Saint-Martin (978) and
-Saint-Barthélemy (977). The automatic selection now contains **25,778 candidate
+Saint-Barthélemy (977). The combined selection now contains **25,819 candidate
 places in 12,780 documented current municipalities** across 105 download areas.
 It is not a guarantee of an image for every municipality or every attraction.
-The manually reviewed Paris and Écrins selections remain available separately.
+The 70 reviewed Paris and Écrins places are integrated into their department
+lists; the Écrins theme spans Hautes-Alpes and Isère. Their legacy collection IDs
+are retained internally to preserve downloaded photo caches.
 
 ## Data and coverage
 
