@@ -1,8 +1,10 @@
 # Repère · Illustrated France
 
 The national directory covers the 101 French departments (mainland and the five
-overseas departments), grouped into 18 regions. The first automatic selection
-contains **25,632 candidate places in 12,735 documented current municipalities**.
+overseas departments), grouped into 18 regions, plus **four overseas territories**:
+French Polynesia (987), New Caledonia (988), Saint-Martin (978) and
+Saint-Barthélemy (977). The automatic selection now contains **25,778 candidate
+places in 12,780 documented current municipalities** across 105 download areas.
 It is not a guarantee of an image for every municipality or every attraction.
 The manually reviewed Paris and Écrins selections remain available separately.
 
@@ -11,13 +13,37 @@ The manually reviewed Paris and Écrins selections remain available separately.
 Candidates have a French Wikipedia article, a geographic coordinate, a JPEG/PNG
 image statement in Wikidata, and a documented French commune. Types include
 monuments, churches, castles, museums, parks, bridges, archaeological sites,
-mountains, lakes, waterfalls, caves and tourist attractions. SVGs, identified
-logos/coats of arms/plans and non-department collectivities are excluded. Department bounding boxes from the 2026 Etalab administrative contours reject
+mountains, lakes, waterfalls, caves and tourist attractions. The targeted
+overseas selection also includes islands and beaches. SVGs and identified
+logos/coats of arms/plans are excluded. Department bounding boxes from the 2026 Etalab administrative contours reject
 distant coordinate/administrative mismatches, with a small border tolerance.
 Stable
 Wikidata IDs deduplicate places across administrative assignments. More widely
 documented places appear at lower zoom levels. This is automatic selection,
 not individual editorial/photo review.
+
+Version `2026-12-06.3` adds **146 places**: Polynesia **93**, New Caledonia **37**,
+Saint-Barthélemy **10**, Saint-Martin **6**. The four packs total **160,019 bytes**
+of metadata and an estimated **5.84 MB** of optional photos; actual transfers
+depend on confirmed photo rights and available thumbnails. All 101 original
+department descriptors keep their exact previous paths, byte sizes and hashes,
+so this extension does not invalidate existing offline metadata or photos.
+
+Territory codes follow [INSEE overseas codification](https://www.insee.fr/fr/information/7929495).
+They are displayed under **Collectivités et territoires d’outre-mer**, separately
+from departments. `regionCode: "99"` is an internal display grouping, not an
+INSEE region. The existing schema-1 `departments` array also contains these
+territory descriptors for backwards compatibility, with `kind: "territory"`
+and the matching map `mapRegionId`. Existing app versions can read all 105 packs.
+Other overseas territories are not included in this extension.
+
+`tools/illustrated_overseas.py` records the targeted Wikidata query. It requires
+an administrative membership path to the specific territory (the French
+collectivity for Saint-Martin), a French article, coordinates and a photo.
+Existing map-catalogue bounds reject distant coordinate errors. A current
+commune is named only when its INSEE code matches the territory and the cached
+official commune list; otherwise the commune remains unspecified. Geographic
+features can therefore be included without inventing municipal assignments.
 
 Sources: [Wikidata, CC0](https://www.wikidata.org/wiki/Wikidata:Licensing),
 the [public QLever Wikidata mirror](https://qlever.dev/wikidata), and the
@@ -76,5 +102,6 @@ python tools/publish_france_illustrated.py --publish
 
 The publisher validates every department and hash, writes immutable snapshots
 in a dedicated checkout, then publishes the commit-pinned directory last.
-Increment `YYYY-MM-DD.sequence` before publishing changed data. Map releases,
+Unchanged packs retain their original immutable version and URL; only changed
+snapshots are uploaded. Increment `YYYY-MM-DD.sequence` before publishing changed data. Map releases,
 the curated catalogue and app source are separate channels.
