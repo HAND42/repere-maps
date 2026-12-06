@@ -2,7 +2,7 @@
 
 The national directory covers the 101 French departments (mainland and the five
 overseas departments), grouped into 18 regions. The first automatic selection
-contains **25,640 candidate places in 12,737 documented current municipalities**.
+contains **25,632 candidate places in 12,735 documented current municipalities**.
 It is not a guarantee of an image for every municipality or every attraction.
 The manually reviewed Paris and Écrins selections remain available separately.
 
@@ -12,14 +12,17 @@ Candidates have a French Wikipedia article, a geographic coordinate, a JPEG/PNG
 image statement in Wikidata, and a documented French commune. Types include
 monuments, churches, castles, museums, parks, bridges, archaeological sites,
 mountains, lakes, waterfalls, caves and tourist attractions. SVGs, identified
-logos/coats of arms/plans and non-department collectivities are excluded. Stable
+logos/coats of arms/plans and non-department collectivities are excluded. Department bounding boxes from the 2026 Etalab administrative contours reject
+distant coordinate/administrative mismatches, with a small border tolerance.
+Stable
 Wikidata IDs deduplicate places across administrative assignments. More widely
 documented places appear at lower zoom levels. This is automatic selection,
 not individual editorial/photo review.
 
 Sources: [Wikidata, CC0](https://www.wikidata.org/wiki/Wikidata:Licensing),
 the [public QLever Wikidata mirror](https://qlever.dev/wikidata), and the
-[French geographic API](https://geo.api.gouv.fr/). French place names are kept
+[French geographic API](https://geo.api.gouv.fr/) and
+[Etalab administrative contours](https://www.data.gouv.fr/datasets/contours-administratifs). French place names are kept
 in the English interface when no reviewed translated name is available.
 Descriptions are generated factual templates, not copied article extracts.
 `coverage.json` records actual counts. Commune coverage may change with source
