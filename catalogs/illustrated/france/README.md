@@ -37,6 +37,19 @@ territory descriptors for backwards compatibility, with `kind: "territory"`
 and the matching map `mapRegionId`. Existing app versions can read all 105 packs.
 Other overseas territories are not included in this extension.
 
+Version `2026-12-06.4` integrates all 70 reviewed Paris/Écrins records into their
+department selections: 40 Paris, 21 Hautes-Alpes and 9 Isère, assigned by pin
+position against the same cached Etalab contours. This is a browsing/download
+assignment; a mountain massif or border summit can extend beyond its pin's
+department. The Écrins thematic filter still spans both departments. Forty-one
+reviewed entries missing from the automatic type query are added, bringing the
+national total to **25,819**. The other 102 area snapshots stay byte-for-byte
+unchanged. All reviewed image URLs, cache keys, digests and sizes are preserved.
+`assets/map/illustrated_memberships.json` retains the legacy collection and
+department membership; no cached photo needs moving or downloading again.
+The small published national directory is also bundled for offline browsing on
+first launch; department metadata and photos still load only on demand.
+
 `tools/illustrated_overseas.py` records the targeted Wikidata query. It requires
 an administrative membership path to the specific territory (the French
 collectivity for Saint-Martin), a French article, coordinates and a photo.
