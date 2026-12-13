@@ -96,10 +96,22 @@ national transfer sizes are **estimates**, not precomputed thumbnail sizes or
 pre-published thumbnail checksums. The 70 curated pilot records retain their
 exact published SHA-256 and size verification without this change.
 
-Authors, source and individual license appear in the place card after rights
-resolution. Circular map thumbnails are cropped; the detail card shows the full
-photo. Wikidata CC0 does not replace the individual photo licenses. No national
-photos are hosted in this GitHub repository.
+Published mirror packs include verified attribution, byte sizes and SHA-256
+checksums for their GitHub thumbnails. Repère uses the pinned GitHub commit in
+the pack and keeps the Wikimedia source and original license in the place card.
+Places with no verified reusable thumbnail remain in Discover. Circular map
+previews are cropped and the detail card shows the full thumbnail.
+
+The photo publisher can resume the national import from local metadata and
+thumbnail caches. It publishes files with individual credit records before
+pointing the app at them. The full import waits for Wikimedia's retry time
+before resuming source requests if the service asks it to slow down.
+
+```powershell
+python tools/publish_illustrated_photos.py --pilot
+python tools/publish_illustrated_photos.py --area 31
+python tools/publish_illustrated_photos.py --all
+```
 
 ## Rebuild and publish
 
